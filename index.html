@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Cut – The Unisex Salon, Pune</title>
+<meta name="description" content="Master Cut The Unisex Salon, Pune. Precision haircuts, colour, grooming, skin and bridal styling for him and her.">
+<meta name="theme-color" content="#07060d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060d; --bg2:#0d0b18; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+  --text:#f2f0fa; --muted:#a9a5c0;
+  --pink:#ff2bd6; --cyan:#19f1ff; --violet:#8a5cff; --lime:#c6ff3d;
+  --grad:linear-gradient(120deg,var(--pink),var(--violet) 50%,var(--cyan));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.1;letter-spacing:-.02em}
+.eyebrow{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);text-shadow:0 0 12px rgba(25,241,255,.6);font-weight:600}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:110px 0;position:relative}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,3rem);margin:14px 0 16px;font-weight:600}
+.sec-head p{color:var(--muted)}
+
+/* ambient glow background */
+.orb{position:fixed;border-radius:50%;filter:blur(120px);opacity:.28;z-index:-1;pointer-events:none}
+.orb.a{width:520px;height:520px;background:var(--pink);top:-120px;left:-140px}
+.orb.b{width:560px;height:560px;background:var(--cyan);bottom:-180px;right:-160px;opacity:.18}
+.orb.c{width:420px;height:420px;background:var(--violet);top:45%;left:55%;opacity:.16}
+#cursor{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(138,92,255,.16),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s}
+header.scrolled{background:rgba(7,6,13,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:'Unbounded';font-weight:800;font-size:1.15rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink),0 0 34px var(--pink)}
+.logo small{font-weight:400;color:var(--muted);font-size:.6rem;letter-spacing:.3em;display:block;margin-top:2px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:.9rem;color:var(--muted)}
+nav ul a{transition:.25s}
+nav ul a:hover{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer;transition:.3s;font-family:inherit}
+.btn.neon{color:#fff;background:linear-gradient(120deg,var(--pink),var(--violet));box-shadow:0 0 22px rgba(255,43,214,.55),inset 0 0 0 1px rgba(255,255,255,.2)}
+.btn.neon:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(255,43,214,.85),0 10px 40px rgba(138,92,255,.5)}
+.btn.ghost{color:var(--cyan);border-color:rgba(25,241,255,.5);background:rgba(25,241,255,.04);box-shadow:0 0 18px rgba(25,241,255,.18),inset 0 0 18px rgba(25,241,255,.06)}
+.btn.ghost:hover{background:rgba(25,241,255,.12);box-shadow:0 0 34px rgba(25,241,255,.5);transform:translateY(-3px)}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;width:40px;height:40px}
+.burger span{display:block;height:2px;background:#fff;margin:7px 8px;border-radius:2px;transition:.3s}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:800;margin:22px 0 24px}
+.hero h1 .neon-word{color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--pink),0 0 40px var(--pink),0 0 80px var(--pink);animation:flicker 5s infinite}
+.hero p.lead{color:var(--muted);font-size:1.12rem;max-width:520px;margin-bottom:38px}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:46px;color:var(--muted);font-size:.82rem}
+.chips span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+@keyframes flicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.55}}
+
+/* neon sign */
+.sign-wrap{position:relative;display:grid;place-items:center}
+.ring{width:min(430px,86vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
+  border:3px solid var(--cyan);box-shadow:0 0 14px var(--cyan),0 0 40px var(--cyan),inset 0 0 30px rgba(25,241,255,.45)}
+.ring::before{content:"";position:absolute;inset:26px;border-radius:50%;border:2px solid var(--pink);
+  box-shadow:0 0 12px var(--pink),0 0 36px var(--pink),inset 0 0 26px rgba(255,43,214,.45)}
+.ring::after{content:"";position:absolute;inset:-60px;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,43,214,.25),transparent 35%,rgba(25,241,255,.25),transparent 70%);filter:blur(30px);z-index:-1;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scissors{width:46%;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 22px var(--violet));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+.badge{position:absolute;padding:12px 20px;border-radius:16px;background:rgba(13,11,24,.75);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:.8rem;font-weight:600;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.badge b{display:block;font-family:'Unbounded';font-size:.95rem;color:var(--lime);text-shadow:0 0 14px rgba(198,255,61,.7)}
+.badge.one{top:6%;right:-2%}.badge.two{bottom:8%;left:-4%}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:22px 0}
+.track{display:flex;gap:60px;white-space:nowrap;animation:slide 28s linear infinite;width:max-content}
+.track span{font-family:'Unbounded';font-size:1.3rem;font-weight:600;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.track span:nth-child(3n){-webkit-text-stroke:1px var(--pink);text-shadow:0 0 16px rgba(255,43,214,.5)}
+.track span:nth-child(3n+1){-webkit-text-stroke:1px var(--cyan);text-shadow:0 0 16px rgba(25,241,255,.4)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;padding:34px 30px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.4s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);opacity:0;transition:.4s;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card:hover{transform:translateY(-8px);background:rgba(255,255,255,.07);box-shadow:0 20px 60px rgba(138,92,255,.25)}
+.card:hover::before{opacity:1}
+.ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:24px;color:var(--cyan);
+  background:rgba(25,241,255,.07);border:1px solid rgba(25,241,255,.35);box-shadow:0 0 22px rgba(25,241,255,.25)}
+.card:nth-child(even) .ico{color:var(--pink);background:rgba(255,43,214,.07);border-color:rgba(255,43,214,.4);box-shadow:0 0 22px rgba(255,43,214,.25)}
+.ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.1rem;margin-bottom:10px;font-weight:600}
+.card p{color:var(--muted);font-size:.93rem}
+
+/* about */
+.about{background:linear-gradient(180deg,transparent,var(--bg2) 20%,var(--bg2) 80%,transparent)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about h2{font-size:clamp(1.9rem,4vw,3rem);margin:14px 0 20px;font-weight:600}
+.about p{color:var(--muted);margin-bottom:16px}
+.points{display:grid;gap:14px;margin-top:28px}
+.points div{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.points i{flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime),0 0 26px var(--lime)}
+.points b{display:block;font-size:.95rem}
+.points span{color:var(--muted);font-size:.86rem}
+.frame{aspect-ratio:4/5;border-radius:28px;position:relative;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 30% 20%,rgba(255,43,214,.35),transparent 50%),radial-gradient(circle at 80% 80%,rgba(25,241,255,.3),transparent 50%),#120f22;
+  display:grid;place-items:center;text-align:center;padding:30px;box-shadow:0 0 70px rgba(138,92,255,.25)}
+.frame::after{content:"";position:absolute;inset:14px;border-radius:20px;border:1px dashed rgba(255,255,255,.22)}
+.frame b{font-family:'Unbounded';font-size:1.2rem;color:#fff;text-shadow:0 0 18px var(--violet)}
+.frame small{display:block;color:var(--muted);margin-top:8px}
+
+/* process / stats */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{padding:30px 26px;border-radius:20px;border:1px solid var(--line);background:var(--card);counter-increment:s}
+.step::before{content:"0" counter(s);font-family:'Unbounded';font-size:2.2rem;font-weight:800;display:block;margin-bottom:16px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:1rem;margin-bottom:8px;font-weight:600}
+.step p{color:var(--muted);font-size:.9rem}
+
+/* booking */
+.book-box{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;padding:56px;border-radius:32px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,43,214,.12),rgba(138,92,255,.1) 50%,rgba(25,241,255,.12));border:1px solid rgba(255,255,255,.14)}
+.book-box::before{content:"";position:absolute;width:300px;height:300px;right:-100px;top:-100px;border-radius:50%;background:var(--pink);filter:blur(120px);opacity:.35}
+.book-box h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:14px 0 18px;font-weight:600}
+.book-box p{color:var(--muted)}
+form{display:grid;gap:14px;position:relative}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select,textarea{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(7,6,13,.6);color:#fff;font:inherit;font-size:.93rem;outline:none;transition:.25s}
+select option{background:#0d0b18}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(25,241,255,.15),0 0 22px rgba(25,241,255,.25)}
+::placeholder{color:#7d7996}
+input[type=date],input[type=time]{color-scheme:dark}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px}
+.info{display:grid;gap:16px;align-content:start}
+.info .box{padding:24px 26px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.info h3{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--pink);margin-bottom:10px;font-family:'Manrope';font-weight:700;text-shadow:0 0 12px rgba(255,43,214,.6)}
+.info p,.info a{color:var(--text);font-size:.98rem}
+.hours{display:grid;grid-template-columns:1fr auto;gap:6px 20px;font-size:.93rem}
+.hours span:nth-child(even){color:var(--muted)}
+.map{border-radius:24px;overflow:hidden;border:1px solid rgba(25,241,255,.35);box-shadow:0 0 40px rgba(25,241,255,.15);min-height:420px}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.7) brightness(.9)}
+
+footer{border-top:1px solid var(--line);padding:50px 0 40px;color:var(--muted);font-size:.88rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .links{display:flex;gap:22px}
+.foot a:hover{color:var(--cyan)}
+
+/* floating whatsapp */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#04210f;
+  box-shadow:0 0 0 0 rgba(37,211,102,.6),0 10px 30px rgba(0,0,0,.5);animation:pulse 2.4s infinite}
+.fab svg{width:28px;height:28px;fill:currentColor}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(37,211,102,0),0 10px 30px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+@media(max-width:960px){
+  .hero-grid,.about-grid,.book-box,.contact-grid{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+  .sign-wrap{order:-1;margin-bottom:10px}.ring{width:min(300px,70vw)}.badge{display:none}
+  .book-box{padding:34px 24px}
+  .burger{display:block}
+  nav ul{position:fixed;inset:78px 0 auto 0;flex-direction:column;gap:0;background:rgba(7,6,13,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .4s}
+  nav ul.open{max-height:420px}
+  nav ul li{padding:18px 6%;border-top:1px solid var(--line)}
+  .nav .btn{display:none}
+  section{padding:80px 0}
+}
+@media(max-width:600px){.grid3,.steps,form .row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div id="cursor"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><i></i><span>MASTER CUT<small>UNISEX SALON</small></span></a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Experience</a></li>
+        <li><a href="#book">Book</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a href="#book" class="btn neon">Book a Slot</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="eyebrow">Pune &nbsp;•&nbsp; Hair · Skin · Style</span>
+      <h1>Cut above the <span class="neon-word">ordinary.</span></h1>
+      <p class="lead">Master Cut is a unisex salon where precision meets personality. Walk in as you are, walk out with a look that's unmistakably yours.</p>
+      <div class="cta">
+        <a href="#book" class="btn neon">Book Appointment →</a>
+        <a href="#services" class="btn ghost">Explore Services</a>
+      </div>
+      <div class="chips"><span>Men</span><span>Women</span><span>Kids</span><span>Bridal &amp; Party</span></div>
+    </div>
+    <div class="sign-wrap rv d2">
+      <div class="ring">
+        <svg class="scissors" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="14" cy="14" r="8"/><circle cx="14" cy="50" r="8"/>
+          <path d="M20 19 54 44M20 45 54 20"/>
+        </svg>
+      </div>
+      <div class="badge one">Unisex<b>For Everyone</b></div>
+      <div class="badge two">Style Consult<b>Every Visit</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="track"></div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">What we do</span>
+      <h2>Services crafted <span class="grad">for your look</span></h2>
+      <p>From a clean everyday trim to a full transformation, every service starts with a conversation about what suits you.</p>
+    </div>
+    <div class="grid3" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <span class="eyebrow">About the salon</span>
+      <h2>Where <span class="grad">craft</span> meets confidence</h2>
+      <p>At Master Cut we believe a great haircut is part skill, part listening. Our team takes time to understand your hair, your face shape and your lifestyle before the first snip.</p>
+      <p>Whether you're after a sharp fade, soft layers, a bold colour or a calm pampering session, you'll get honest advice and careful work in a space that feels as good as it looks.</p>
+      <div class="points">
+        <div><i></i><p><b>Personalised consultation</b><span>Look suggestions built around you, not trends alone.</span></p></div>
+        <div><i></i><p><b>Quality products &amp; hygiene</b><span>Clean tools and carefully chosen products for every service.</span></p></div>
+        <div><i></i><p><b>One roof, the whole family</b><span>Comfortable for men, women and kids alike.</span></p></div>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="frame"><div><b>Add salon photo here</b><small>Replace this block with an interior or team photo</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">The experience</span>
+      <h2>Four steps to a <span class="grad">fresh you</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Consult</h3><p>Tell us what you want. We'll suggest what will work best.</p></div>
+      <div class="step rv d1"><h3>Prep</h3><p>A relaxing wash and scalp care to start things right.</p></div>
+      <div class="step rv d2"><h3>Create</h3><p>Precision cutting, colour or styling by an experienced hand.</p></div>
+      <div class="step rv d3"><h3>Finish</h3><p>Styling tips and product advice so it lasts beyond the chair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="book-box rv">
+      <div style="position:relative">
+        <span class="eyebrow">Reserve your chair</span>
+        <h2>Book in <span class="grad">under a minute</span></h2>
+        <p>Fill in the form and it opens WhatsApp with your request ready to send. We'll confirm your slot right back.</p>
+      </div>
+      <form id="bookForm">
+        <div class="row"><input required name="name" placeholder="Your name"><input required name="phone" type="tel" placeholder="Phone number"></div>
+        <select name="service" id="svcSelect" required></select>
+        <div class="row"><input required name="date" type="date" id="dateIn"><input required name="time" type="time"></div>
+        <textarea name="note" rows="3" placeholder="Anything we should know? (optional)"></textarea>
+        <button class="btn neon" type="submit" style="justify-content:center">Send on WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Find us</span>
+      <h2>Come <span class="grad">say hello</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="info rv">
+        <div class="box"><h3>Address</h3><p id="addr"></p></div>
+        <div class="box"><h3>Call / WhatsApp</h3><p><a id="phoneLink"></a></p></div>
+        <div class="box"><h3>Opening hours</h3><div class="hours" id="hours"></div></div>
+        <a id="dirBtn" class="btn ghost" target="_blank" rel="noopener" style="justify-content:center">Get Directions &amp; Reviews on Google Maps ↗</a>
+      </div>
+      <div class="map rv d2">
+        <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Master Cut location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Master Cut The Unisex Salon, Pune. All rights reserved.</div>
+    <div class="links"><a href="#services">Services</a><a href="#book">Book</a><a href="#visit">Visit</a></div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.100-2.100c1.800 1 3.800 1.500 5.900 1.500 7 0 12.700-5.600 12.700-12.500S23 3 16 3zm0 22.800c-1.900 0-3.700-.5-5.300-1.500l-.4-.2-4.200 1.200 1.300-4-.3-.4c-1.100-1.700-1.700-3.600-1.700-5.600C5.400 9.800 10.100 5.200 16 5.200s10.600 4.600 10.600 10.300S21.900 25.800 16 25.800zm5.800-7.700c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200s0-.5.100-.6l.5-.6c.2-.2.200-.3.300-.5s0-.4 0-.5c0-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.200 3.300 5.300 4.600.7.300 1.300.5 1.800.7.800.2 1.400.2 2 .1.600-.1 1.900-.8 2.100-1.500.3-.7.300-1.400.2-1.500-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+/* =====================================================
+   EDIT THESE DETAILS WITH THE SALON'S REAL INFORMATION
+   ===================================================== */
+const SALON = {
+  name: "Master Cut The Unisex Salon",
+  whatsapp: "910000000000",            // country code + number, no + or spaces (91 = India)
+  phoneDisplay: "+91 00000 00000",      // shown on the page
+  address: "Add full street address here, Pune, Maharashtra",
+  mapsLink: "https://maps.app.goo.gl/JoyshtUQzqPspXWf6",
+  lat: 18.5195302, lng: 73.8523933,     // from the Google Maps listing
+  hours: [
+    ["Monday – Friday", "10:00 AM – 9:00 PM"],
+    ["Saturday",        "10:00 AM – 9:00 PM"],
+    ["Sunday",          "10:00 AM – 9:00 PM"]
+  ],
+  services: [   // [title, description, icon key] – edit freely
+    ["Haircuts & Styling", "Precision cuts, fades, layers and blow-dries tailored to your face shape.", "scissors"],
+    ["Hair Colour", "Global colour, highlights, balayage and fashion shades with care for hair health.", "drop"],
+    ["Beard & Grooming", "Sharp shaves, beard shaping and detailing for a clean finish.", "razor"],
+    ["Hair Spa & Treatments", "Deep conditioning, smoothing and repair rituals for stronger, shinier hair.", "spark"],
+    ["Facials & Skin", "Cleanups, facials and glow treatments to refresh and brighten.", "face"],
+    ["Bridal & Party Looks", "Makeup and hair for weddings, events and your big moments.", "crown"]
+  ]
+};
+/* ===================================================== */
+
+const icons = {
+  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 17M8.5 16.5 20 7"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',
+  razor:'<path d="M4 15 14 5l5 5L9 20H4z"/><path d="m11 8 5 5"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.500 2.500M15.500 15.500 18 18M18 6l-2.500 2.500M8.500 15.500 6 18"/>',
+  face:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.500 2.300 2 4 2s3-.5 4-2"/><path d="M9 9.500h.01M15 9.500h.01"/>',
+  crown:'<path d="m3 8 4.500 4L12 5l4.500 7L21 8l-2 11H5z"/>'
+};
+const $ = s => document.querySelector(s);
+
+// services
+$('#svcGrid').innerHTML = SALON.services.map((s,i)=>`
+  <div class="card rv d${i%3}">
+    <div class="ico"><svg viewBox="0 0 24 24">${icons[s[2]]||icons.spark}</svg></div>
+    <h3>${s[0]}</h3><p>${s[1]}</p>
+  </div>`).join('');
+$('#svcSelect').innerHTML = '<option value="" disabled selected>Choose a service</option>' +
+  SALON.services.map(s=>`<option>${s[0]}</option>`).join('') + '<option>Not sure – need advice</option>';
+
+// marquee
+const words = ["Precision Cuts","Colour","Beard Craft","Hair Spa","Facials","Bridal","Styling","Grooming"];
+const row = words.map(w=>`<span>${w}</span>`).join('');
+$('#track').innerHTML = row + row;
+
+// contact
+$('#addr').textContent = SALON.address;
+const tel = $('#phoneLink'); tel.textContent = SALON.phoneDisplay; tel.href = 'tel:+' + SALON.whatsapp;
+$('#hours').innerHTML = SALON.hours.map(h=>`<span>${h[0]}</span><span>${h[1]}</span>`).join('');
+$('#dirBtn').href = SALON.mapsLink;
+$('#mapFrame').src = `https://maps.google.com/maps?q=${SALON.lat},${SALON.lng}&z=16&output=embed`;
+$('#fab').href = `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent('Hi Master Cut, I would like to book an appointment.')}`;
+$('#yr').textContent = new Date().getFullYear();
+
+// booking -> WhatsApp
+$('#dateIn').min = new Date().toISOString().split('T')[0];
+$('#bookForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const msg = `Hi ${SALON.name}! I'd like to book:\n\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nService: ${f.get('service')}\nDate: ${f.get('date')}\nTime: ${f.get('time')}` + (f.get('note') ? `\nNote: ${f.get('note')}` : '');
+  window.open(`https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+});
+
+// header, menu
+const hdr = $('#hdr'), menu = $('#menu');
+addEventListener('scroll', ()=>hdr.classList.toggle('scrolled', scrollY>30), {passive:true});
+$('#burger').onclick = ()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// reveal
+const io = new IntersectionObserver(en=>en.forEach(x=>{ if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)} }),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// cursor glow (desktop)
+const cur = $('#cursor');
+if (matchMedia('(hover:hover)').matches){
+  addEventListener('mousemove', e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+} else cur.style.display='none';
+</script>
+</body>
+</html>
